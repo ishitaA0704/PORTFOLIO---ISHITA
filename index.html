@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F7F6F2" />
 
+    <!-- ── Commit 2: scroll-padding accounts for OS window titlebar height ── -->
+    <style>
+      html { scroll-padding-top: 52px; }
+    </style>
+
     <!-- ── SEO & Open Graph ───────────────────────────────────────────── -->
     <title>Ishita — Designer & Developer</title>
     <meta
@@ -41,136 +46,236 @@
   <body>
 
     <!-- ══════════════════════════════════════════════════════════════════
+         PAPER GRAIN NOISE OVERLAY — Commit 2
+         Inline SVG feTurbulence noise, fixed, pointer-events:none, opacity 0.03
+    ═══════════════════════════════════════════════════════════════════ -->
+    <div class="grain-overlay" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="grain-filter" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.72"
+            numOctaves="4"
+            stitchTiles="stitch"
+            result="noise"
+          />
+          <feColorMatrix
+            type="saturate"
+            values="0"
+            in="noise"
+            result="greyNoise"
+          />
+          <feBlend in="SourceGraphic" in2="greyNoise" mode="multiply" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain-filter)" opacity="0.03" />
+      </svg>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════
          SKIP LINK — accessibility
     ═══════════════════════════════════════════════════════════════════ -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ══════════════════════════════════════════════════════════════════
-         SITE HEADER / NAV
+         OS DESKTOP WINDOW FRAME — Commit 2
+         The entire portfolio lives inside this macOS-style browser chrome.
     ═══════════════════════════════════════════════════════════════════ -->
-    <header class="site-header" role="banner">
-      <nav class="nav-bar" aria-label="Primary navigation">
-        <!-- Wordmark / Logo -->
-        <a href="#" class="nav-logo" aria-label="Ishita — home">
-          <span class="nav-logo__text">ishita.</span>
-        </a>
+    <div class="os-window" role="application" aria-label="Portfolio desktop window">
 
-        <!-- Desktop nav links -->
-        <ul class="nav-links" role="list">
-          <li><a href="#about"       class="nav-link">About</a></li>
-          <li><a href="#work"        class="nav-link">Work</a></li>
-          <li><a href="#open-source" class="nav-link">Open Source</a></li>
-          <li><a href="#leadership"  class="nav-link">Leadership</a></li>
-          <li><a href="#contact"     class="nav-link nav-link--cta">Let's talk</a></li>
-        </ul>
+      <!-- ── OS TITLEBAR ─────────────────────────────────────────────── -->
+      <header class="os-titlebar" role="banner">
 
-        <!-- Mobile hamburger (toggled by JS) -->
-        <button
-          class="nav-hamburger"
-          id="nav-hamburger"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <span class="nav-hamburger__bar"></span>
-          <span class="nav-hamburger__bar"></span>
-          <span class="nav-hamburger__bar"></span>
-        </button>
-      </nav>
+        <!-- LEFT: Traffic lights + terminal breadcrumb -->
+        <div class="os-titlebar__left">
+          <!-- macOS traffic-light dots -->
+          <div class="traffic-lights" aria-label="Window controls" role="img">
+            <span class="traffic-light traffic-light--close"  title="Close"></span>
+            <span class="traffic-light traffic-light--minimise" title="Minimise"></span>
+            <span class="traffic-light traffic-light--maximise" title="Maximise"></span>
+          </div>
+          <!-- Terminal-style breadcrumb -->
+          <code class="os-breadcrumb" aria-label="Current path">
+            <span class="os-breadcrumb__user">ishita</span><span class="os-breadcrumb__at">@</span><span class="os-breadcrumb__host">ritb</span><span class="os-breadcrumb__sep">:</span><span class="os-breadcrumb__path">~/portfolio</span><span class="os-breadcrumb__cursor">▋</span>
+          </code>
+        </div>
 
-      <!-- Mobile drawer -->
+        <!-- CENTRE: URL bar / window title (decorative) -->
+        <div class="os-titlebar__centre" aria-hidden="true">
+          <div class="os-url-bar">
+            <span class="os-url-bar__lock">🔒</span>
+            <span class="os-url-bar__url">ishita.design</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Folder-tab section nav + GitHub pill -->
+        <nav class="os-titlebar__right" aria-label="Section navigation">
+          <ul class="os-tab-nav" role="list" id="os-tab-nav">
+            <li>
+              <a href="#about"
+                 class="os-tab os-tab--blue"
+                 id="tab-about"
+                 data-section="about"
+                 aria-current="false"
+              >01. About</a>
+            </li>
+            <li>
+              <a href="#work"
+                 class="os-tab os-tab--yellow"
+                 id="tab-work"
+                 data-section="work"
+                 aria-current="false"
+              >02. Work</a>
+            </li>
+            <li>
+              <a href="#open-source"
+                 class="os-tab os-tab--mint"
+                 id="tab-open-source"
+                 data-section="open-source"
+                 aria-current="false"
+              >03. Open Source</a>
+            </li>
+            <li>
+              <a href="#leadership"
+                 class="os-tab os-tab--lavender"
+                 id="tab-leadership"
+                 data-section="leadership"
+                 aria-current="false"
+              >04. Leadership</a>
+            </li>
+            <li>
+              <a href="#contact"
+                 class="os-tab os-tab--coral"
+                 id="tab-contact"
+                 data-section="contact"
+                 aria-current="false"
+              >05. Contact</a>
+            </li>
+          </ul>
+
+          <!-- GitHub pill -->
+          <a
+            href="https://github.com/ishitaA0704"
+            class="os-github-pill"
+            id="os-github-pill"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ishita's GitHub profile (opens in new tab)"
+          >GitHub ↗</a>
+
+          <!-- Mobile hamburger (shown at ≤900px) -->
+          <button
+            class="nav-hamburger"
+            id="nav-hamburger"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="nav-hamburger__bar"></span>
+            <span class="nav-hamburger__bar"></span>
+            <span class="nav-hamburger__bar"></span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Mobile drawer (inside window frame) -->
       <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
         <ul class="mobile-menu__links" role="list">
-          <li><a href="#about"       class="mobile-link">About</a></li>
-          <li><a href="#work"        class="mobile-link">Work</a></li>
-          <li><a href="#open-source" class="mobile-link">Open Source</a></li>
-          <li><a href="#leadership"  class="mobile-link">Leadership</a></li>
-          <li><a href="#contact"     class="mobile-link">Let's talk</a></li>
+          <li><a href="#about"       class="mobile-link">01. About</a></li>
+          <li><a href="#work"        class="mobile-link">02. Work</a></li>
+          <li><a href="#open-source" class="mobile-link">03. Open Source</a></li>
+          <li><a href="#leadership"  class="mobile-link">04. Leadership</a></li>
+          <li><a href="#contact"     class="mobile-link">05. Contact</a></li>
+          <li><a href="https://github.com/ishitaA0704" class="mobile-link" target="_blank" rel="noopener">GitHub ↗</a></li>
         </ul>
       </div>
-    </header>
 
-    <!-- ══════════════════════════════════════════════════════════════════
-         MAIN CONTENT
-    ═══════════════════════════════════════════════════════════════════ -->
-    <main id="main-content">
+      <!-- ── OS WINDOW BODY — scrollable content area ───────────────── -->
+      <div class="os-window__body">
 
-      <!-- ── HERO ───────────────────────────────────────────────────── -->
-      <section
-        id="hero"
-        class="section section--hero"
-        aria-label="Hero — introduction"
-      >
-        <!-- JS will render hero content here -->
-        <div class="hero__inner"></div>
-      </section>
+        <!-- ══════════════════════════════════════════════════════════════
+             MAIN CONTENT
+        ═══════════════════════════════════════════════════════════════ -->
+        <main id="main-content">
 
-      <!-- ── ABOUT ──────────────────────────────────────────────────── -->
-      <section
-        id="about"
-        class="section section--about"
-        aria-labelledby="about-heading"
-      >
-        <h2 id="about-heading" class="section__heading sr-only">About</h2>
-        <!-- JS will render about content here -->
-        <div class="about__inner"></div>
-      </section>
+          <!-- ── HERO ─────────────────────────────────────────────────── -->
+          <section
+            id="hero"
+            class="section section--hero"
+            aria-label="Hero — introduction"
+          >
+            <!-- JS will render hero content here -->
+            <div class="hero__inner"></div>
+          </section>
 
-      <!-- ── FEATURED WORKS ─────────────────────────────────────────── -->
-      <section
-        id="work"
-        class="section section--work"
-        aria-labelledby="work-heading"
-      >
-        <h2 id="work-heading" class="section__heading sr-only">Featured Works</h2>
-        <!-- JS will render project cards here -->
-        <div class="work__inner"></div>
-      </section>
+          <!-- ── ABOUT ────────────────────────────────────────────────── -->
+          <section
+            id="about"
+            class="section section--about"
+            aria-labelledby="about-heading"
+          >
+            <h2 id="about-heading" class="section__heading sr-only">About</h2>
+            <!-- JS will render about content here -->
+            <div class="about__inner"></div>
+          </section>
 
-      <!-- ── OPEN SOURCE ────────────────────────────────────────────── -->
-      <section
-        id="open-source"
-        class="section section--open-source"
-        aria-labelledby="oss-heading"
-      >
-        <h2 id="oss-heading" class="section__heading sr-only">Open Source</h2>
-        <!-- JS will render OSS contributions here -->
-        <div class="oss__inner"></div>
-      </section>
+          <!-- ── FEATURED WORKS ────────────────────────────────────────── -->
+          <section
+            id="work"
+            class="section section--work"
+            aria-labelledby="work-heading"
+          >
+            <h2 id="work-heading" class="section__heading sr-only">Featured Works</h2>
+            <!-- JS will render project cards here -->
+            <div class="work__inner"></div>
+          </section>
 
-      <!-- ── LEADERSHIP ─────────────────────────────────────────────── -->
-      <section
-        id="leadership"
-        class="section section--leadership"
-        aria-labelledby="leadership-heading"
-      >
-        <h2 id="leadership-heading" class="section__heading sr-only">Leadership</h2>
-        <!-- JS will render leadership content here -->
-        <div class="leadership__inner"></div>
-      </section>
+          <!-- ── OPEN SOURCE ───────────────────────────────────────────── -->
+          <section
+            id="open-source"
+            class="section section--open-source"
+            aria-labelledby="oss-heading"
+          >
+            <h2 id="oss-heading" class="section__heading sr-only">Open Source</h2>
+            <!-- JS will render OSS contributions here -->
+            <div class="oss__inner"></div>
+          </section>
 
-      <!-- ── CONTACT ────────────────────────────────────────────────── -->
-      <section
-        id="contact"
-        class="section section--contact"
-        aria-labelledby="contact-heading"
-      >
-        <h2 id="contact-heading" class="section__heading sr-only">Contact</h2>
-        <!-- JS will render contact panel here -->
-        <div class="contact__inner"></div>
-      </section>
+          <!-- ── LEADERSHIP ────────────────────────────────────────────── -->
+          <section
+            id="leadership"
+            class="section section--leadership"
+            aria-labelledby="leadership-heading"
+          >
+            <h2 id="leadership-heading" class="section__heading sr-only">Leadership</h2>
+            <!-- JS will render leadership content here -->
+            <div class="leadership__inner"></div>
+          </section>
 
-    </main>
+          <!-- ── CONTACT ───────────────────────────────────────────────── -->
+          <section
+            id="contact"
+            class="section section--contact"
+            aria-labelledby="contact-heading"
+          >
+            <h2 id="contact-heading" class="section__heading sr-only">Contact</h2>
+            <!-- JS will render contact panel here -->
+            <div class="contact__inner"></div>
+          </section>
 
-    <!-- ══════════════════════════════════════════════════════════════════
-         SITE FOOTER
-    ═══════════════════════════════════════════════════════════════════ -->
-    <footer class="site-footer" role="contentinfo">
-      <p class="footer__copy">
-        <span class="footer__copy-text">Crafted with obsession by Ishita</span>
-        <span class="footer__year" id="footer-year"></span>
-      </p>
-    </footer>
+        </main>
+
+        <!-- ══════════════════════════════════════════════════════════════
+             SITE FOOTER
+        ═══════════════════════════════════════════════════════════════ -->
+        <footer class="site-footer" role="contentinfo">
+          <p class="footer__copy">
+            <span class="footer__copy-text">Crafted with obsession by Ishita</span>
+            <span class="footer__year" id="footer-year"></span>
+          </p>
+        </footer>
+
+      </div><!-- /.os-window__body -->
+    </div><!-- /.os-window -->
 
     <!-- ── Script (deferred — runs after HTML parse) ──────────────── -->
     <script src="script.js" defer></script>

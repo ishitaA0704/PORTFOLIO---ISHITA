@@ -1,4 +1,4 @@
-/* script.js — Commit 1: Bootstrap + PORTFOLIO_DATA config object
+/* script.js — Commit 2: OS browser frame + scroll-spy folder tabs + typography
  * Zero frameworks · Zero npm · ES6+ Vanilla JS
  * ─────────────────────────────────────────────────────────────────────────── */
 
@@ -338,37 +338,75 @@ function initNavigation() {
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   5. ACTIVE SECTION TRACKER  (IntersectionObserver)
+   5. OS FOLDER-TAB SCROLL-SPY  (Commit 2 — replaces old initSectionObserver)
    ───────────────────────────────────────────────────────────────────────────
-   Highlights the active nav link as the user scrolls through sections.
+   Uses IntersectionObserver to detect which section is in view, then
+   highlights the matching .os-tab folder tab with class 'is-active' and
+   aria-current="true". Deactivates all other tabs at the same time.
+   The observer root is the .os-window__body div so intersection is relative
+   to the scrollable viewport inside the browser chrome.
 ═══════════════════════════════════════════════════════════════════════════ */
 
-function initSectionObserver() {
-  const sections = $$('main > section[id]');
-  const navLinks  = $$('.nav-link');
+function initOsTabScrollSpy() {
+  const sections  = $$('main > section[id]');
+  const allTabs   = $$('.os-tab');              /* all folder tabs         */
+  const mobileLks = $$('.mobile-link');         /* mobile nav links        */
 
-  if (!sections.length || !navLinks.length) return;
+  if (!sections.length || !allTabs.length) return;
 
-  /** Map href → nav link element for O(1) lookup */
-  const linkMap = new Map(
-    navLinks.map(link => [link.getAttribute('href'), link])
-  );
+  /**
+   * Map sectionId → { tab: Element, mobileLk: Element|undefined }
+   * Tabs carry data-section attributes matching section IDs.
+   */
+  const tabMap = new Map();
+  allTabs.forEach(tab => {
+    const sectionId = tab.dataset.section;      /* e.g. 'about', 'work'   */
+    if (sectionId) tabMap.set(sectionId, tab);
+  });
+
+  /** Activate a tab and deactivate all others */
+  function activateTab(sectionId) {
+    if (STATE.activeSection === sectionId) return; /* no-op if same        */
+    STATE.activeSection = sectionId;
+
+    allTabs.forEach(tab => {
+      const isActive = tab.dataset.section === sectionId;
+      tab.classList.toggle('is-active', isActive);
+      tab.setAttribute('aria-current', isActive ? 'true' : 'false');
+    });
+
+    /* Sync mobile links too — bold active item */
+    mobileLks.forEach(link => {
+      const href = link.getAttribute('href'); /* e.g. '#about' */
+      link.style.fontWeight = href === `#${sectionId}` ? '800' : '';
+    });
+  }
+
+  /* Hero section is special — no tab, so deactivate all */
+  function deactivateAllTabs() {
+    STATE.activeSection = 'hero';
+    allTabs.forEach(tab => {
+      tab.classList.remove('is-active');
+      tab.setAttribute('aria-current', 'false');
+    });
+    mobileLks.forEach(link => { link.style.fontWeight = ''; });
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id   = `#${entry.target.id}`;
-          STATE.activeSection = entry.target.id;
-
-          /* Remove current from all, set on matching link */
-          navLinks.forEach(l => l.removeAttribute('aria-current'));
-          linkMap.get(id)?.setAttribute('aria-current', 'page');
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id; /* section id */
+        if (id === 'hero') {
+          deactivateAllTabs();
+        } else {
+          activateTab(id);
         }
       });
     },
     {
-      rootMargin: '-20% 0px -70% 0px', /* trigger when section is in upper 30% */
+      /* Fire when the top 15–45% of the section enters the viewport */
+      rootMargin: '-10% 0px -55% 0px',
       threshold:  0,
     }
   );
@@ -390,19 +428,19 @@ function initFooter() {
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   7. SCROLL SHADOW ON NAV
+   7. OS TITLEBAR SCROLL SHADOW  (Commit 2)
    ───────────────────────────────────────────────────────────────────────────
-   Adds a subtle bottom-shadow to the sticky header once the user scrolls
-   past the fold (reinforces that it's floating).
+   Applies a frosted-glass backdrop to the OS titlebar once the user
+   scrolls. Targets .os-titlebar (not the old .site-header).
 ═══════════════════════════════════════════════════════════════════════════ */
 
 function initNavScrollShadow() {
-  const header = $('.site-header');
-  if (!header) return;
+  const titlebar = $('.os-titlebar');
+  if (!titlebar) return;
 
   const handleScroll = debounce(() => {
     STATE.scrollY = window.scrollY;
-    header.classList.toggle('site-header--scrolled', STATE.scrollY > 10);
+    titlebar.classList.toggle('os-titlebar--scrolled', STATE.scrollY > 10);
   }, 20);
 
   window.addEventListener('scroll', handleScroll, { passive: true });
@@ -580,7 +618,7 @@ function renderContact() {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ── Render all section content (stubs for Commit 1) ── */
+  /* ── Render all section content (stubs, progressively replaced per commit) ── */
   renderHero();
   renderAbout();
   renderWork();
@@ -589,14 +627,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderContact();
 
   /* ── Bootstrap UI controllers ── */
-  initNavigation();
-  initSectionObserver();
-  initNavScrollShadow();
-  initFooter();
+  initNavigation();           /* hamburger + mobile drawer                */
+  initOsTabScrollSpy();       /* Commit 2: folder tab IntersectionObserver */
+  initNavScrollShadow();      /* Commit 2: frosted titlebar on scroll      */
+  initFooter();               /* dynamic year                             */
 
   /* ── Log success ── */
   console.info(
-    '%c✦ Portfolio loaded — Commit 1 scaffold ready.',
+    '%c✦ Portfolio loaded — Commit 2: OS browser frame + scroll-spy tabs.',
     'font-family: monospace; font-size: 13px; color: #F6D55C; background: #141414; padding: 6px 12px; border-radius: 4px;'
   );
 
