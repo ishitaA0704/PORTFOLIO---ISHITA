@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F6F2" />
+
+    <!-- ── SEO & Open Graph ───────────────────────────────────────────── -->
+    <title>Ishita — Designer & Developer</title>
+    <meta
+      name="description"
+      content="Ishita's personal portfolio — I design software that gets out of your way. Product designer, creative technologist, open-source contributor."
+    />
+    <meta name="author" content="Ishita" />
+    <meta property="og:title" content="Ishita — Designer & Developer" />
+    <meta
+      property="og:description"
+      content="I design software that gets out of your way."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- ── Google Fonts ───────────────────────────────────────────────── -->
+    <!--
+      Anton       → hero headline display weight
+      Plus Jakarta Sans → body, UI labels, nav
+      JetBrains Mono    → code snippets, stat numbers
+      Caveat            → handwritten accent text / tape labels
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ── Stylesheet ─────────────────────────────────────────────────── -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SKIP LINK — accessibility
+    ═══════════════════════════════════════════════════════════════════ -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SITE HEADER / NAV
+    ═══════════════════════════════════════════════════════════════════ -->
+    <header class="site-header" role="banner">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <!-- Wordmark / Logo -->
+        <a href="#" class="nav-logo" aria-label="Ishita — home">
+          <span class="nav-logo__text">ishita.</span>
+        </a>
+
+        <!-- Desktop nav links -->
+        <ul class="nav-links" role="list">
+          <li><a href="#about"       class="nav-link">About</a></li>
+          <li><a href="#work"        class="nav-link">Work</a></li>
+          <li><a href="#open-source" class="nav-link">Open Source</a></li>
+          <li><a href="#leadership"  class="nav-link">Leadership</a></li>
+          <li><a href="#contact"     class="nav-link nav-link--cta">Let's talk</a></li>
+        </ul>
+
+        <!-- Mobile hamburger (toggled by JS) -->
+        <button
+          class="nav-hamburger"
+          id="nav-hamburger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="nav-hamburger__bar"></span>
+          <span class="nav-hamburger__bar"></span>
+          <span class="nav-hamburger__bar"></span>
+        </button>
+      </nav>
+
+      <!-- Mobile drawer -->
+      <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+        <ul class="mobile-menu__links" role="list">
+          <li><a href="#about"       class="mobile-link">About</a></li>
+          <li><a href="#work"        class="mobile-link">Work</a></li>
+          <li><a href="#open-source" class="mobile-link">Open Source</a></li>
+          <li><a href="#leadership"  class="mobile-link">Leadership</a></li>
+          <li><a href="#contact"     class="mobile-link">Let's talk</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════════════════════════════ -->
+    <main id="main-content">
+
+      <!-- ── HERO ───────────────────────────────────────────────────── -->
+      <section
+        id="hero"
+        class="section section--hero"
+        aria-label="Hero — introduction"
+      >
+        <!-- JS will render hero content here -->
+        <div class="hero__inner"></div>
+      </section>
+
+      <!-- ── ABOUT ──────────────────────────────────────────────────── -->
+      <section
+        id="about"
+        class="section section--about"
+        aria-labelledby="about-heading"
+      >
+        <h2 id="about-heading" class="section__heading sr-only">About</h2>
+        <!-- JS will render about content here -->
+        <div class="about__inner"></div>
+      </section>
+
+      <!-- ── FEATURED WORKS ─────────────────────────────────────────── -->
+      <section
+        id="work"
+        class="section section--work"
+        aria-labelledby="work-heading"
+      >
+        <h2 id="work-heading" class="section__heading sr-only">Featured Works</h2>
+        <!-- JS will render project cards here -->
+        <div class="work__inner"></div>
+      </section>
+
+      <!-- ── OPEN SOURCE ────────────────────────────────────────────── -->
+      <section
+        id="open-source"
+        class="section section--open-source"
+        aria-labelledby="oss-heading"
+      >
+        <h2 id="oss-heading" class="section__heading sr-only">Open Source</h2>
+        <!-- JS will render OSS contributions here -->
+        <div class="oss__inner"></div>
+      </section>
+
+      <!-- ── LEADERSHIP ─────────────────────────────────────────────── -->
+      <section
+        id="leadership"
+        class="section section--leadership"
+        aria-labelledby="leadership-heading"
+      >
+        <h2 id="leadership-heading" class="section__heading sr-only">Leadership</h2>
+        <!-- JS will render leadership content here -->
+        <div class="leadership__inner"></div>
+      </section>
+
+      <!-- ── CONTACT ────────────────────────────────────────────────── -->
+      <section
+        id="contact"
+        class="section section--contact"
+        aria-labelledby="contact-heading"
+      >
+        <h2 id="contact-heading" class="section__heading sr-only">Contact</h2>
+        <!-- JS will render contact panel here -->
+        <div class="contact__inner"></div>
+      </section>
+
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SITE FOOTER
+    ═══════════════════════════════════════════════════════════════════ -->
+    <footer class="site-footer" role="contentinfo">
+      <p class="footer__copy">
+        <span class="footer__copy-text">Crafted with obsession by Ishita</span>
+        <span class="footer__year" id="footer-year"></span>
+      </p>
+    </footer>
+
+    <!-- ── Script (deferred — runs after HTML parse) ──────────────── -->
+    <script src="script.js" defer></script>
+
+  </body>
+</html>
