@@ -1,284 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F7F6F2" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ishita Agarwal — backend, AI systems, and full-stack software engineer portfolio.">
+  <title>Ishita Agarwal — Backend & AI Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <main class="window-shell">
+    <header class="os-bar">
+      <div class="window-brand"><span class="traffic"><i></i><i></i><i></i></span><span>ishita@ritb:~/portfolio</span></div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="tab tab-yellow active" href="#about" data-section="about">01. About</a>
+        <a class="tab tab-blue" href="#work" data-section="work">02. Work</a>
+        <a class="tab tab-coral" href="#opensource" data-section="opensource">03. Open Source</a>
+        <a class="tab tab-mint" href="#beyond" data-section="beyond">04. Leadership</a>
+        <a class="tab tab-lavender" href="#contact" data-section="contact">05. Contact</a>
+        <a class="github-pill" href="https://github.com/ishitaA0704" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </header>
 
-    <!-- ── Commit 2: scroll-padding accounts for OS window titlebar height ── -->
-    <style>
-      html { scroll-padding-top: 52px; }
-    </style>
+    <section class="hero section-pad" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="sticker sticker-python">Python <b>↗</b></div>
+      <div class="sticker sticker-ai">Flask &amp;<br>APIs <b>✦</b></div>
+      <div class="sticker sticker-backend">Backend<br>& APIs <b>⌁</b></div>
+      <div class="sticker sticker-ritb">RITB<br>CSE '29 <b>↘</b></div>
+      <div class="eyebrow mono">PORTFOLIO / 2026 / SOFTWARE ENGINEER</div>
+      <div class="nameplate"><span class="index-tag">ISHITA / 01</span><h1>ISHITA AGARWAL</h1><span class="nameplate-mark">✳</span></div>
+      <p class="hero-headline">I build backend &amp; web systems<br>that get out of the way.</p>
+      <p class="hero-sub">Computer Science Engineering student at Ramaiah Institute of Technology, Bangalore (Expected Aug 2029). Focused on Python backends, REST APIs, data analysis, and open-source software.</p>
+      <div class="hero-actions"><a class="button button-dark" href="#work">Explore Selected Work <span>↓</span></a><div class="hero-links"><a href="https://github.com/ishitaA0704" target="_blank" rel="noreferrer">github.com/ishitaA0704</a><a href="https://linkedin.com/in/ishita-agarwal-aa854536" target="_blank" rel="noreferrer">linkedin.com/in/ishita-agarwal-aa854536</a><a href="mailto:ishitaagarwal3004@gmail.com">ishitaagarwal3004@gmail.com</a></div></div>
+    </section>
 
-    <!-- ── SEO & Open Graph ───────────────────────────────────────────── -->
-    <title>Ishita Agarwal — Backend & AI Engineer</title>
-    <meta
-      name="description"
-      content="Ishita Agarwal — CSE student at Ramaiah Institute of Technology, Bangalore. Building backend & AI systems: multi-agent pipelines, real-time WebSocket architectures, and open-source software."
-    />
-    <meta name="author" content="Ishita Agarwal" />
-    <meta property="og:title" content="Ishita Agarwal — Backend & AI Engineer" />
-    <meta
-      property="og:description"
-      content="I build backend & AI systems that get out of the way."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- ── Google Fonts ───────────────────────────────────────────────── -->
-    <!--
-      Anton       → hero headline display weight
-      Plus Jakarta Sans → body, UI labels, nav
-      JetBrains Mono    → code snippets, stat numbers
-      Caveat            → handwritten accent text / tape labels
-    -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- ── Stylesheet ─────────────────────────────────────────────────── -->
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-
-  <body>
-
-    <!-- ══════════════════════════════════════════════════════════════════
-         PAPER GRAIN NOISE OVERLAY — Commit 2
-         Inline SVG feTurbulence noise, fixed, pointer-events:none, opacity 0.03
-    ═══════════════════════════════════════════════════════════════════ -->
-    <div class="grain-overlay" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-        <filter id="grain-filter" x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.72"
-            numOctaves="4"
-            stitchTiles="stitch"
-            result="noise"
-          />
-          <feColorMatrix
-            type="saturate"
-            values="0"
-            in="noise"
-            result="greyNoise"
-          />
-          <feBlend in="SourceGraphic" in2="greyNoise" mode="multiply" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#grain-filter)" opacity="0.03" />
-      </svg>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════════════
-         SKIP LINK — accessibility
-    ═══════════════════════════════════════════════════════════════════ -->
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <!-- ══════════════════════════════════════════════════════════════════
-         OS DESKTOP WINDOW FRAME — Commit 2
-         The entire portfolio lives inside this macOS-style browser chrome.
-    ═══════════════════════════════════════════════════════════════════ -->
-    <div class="os-window" role="application" aria-label="Portfolio desktop window">
-
-      <!-- ── OS TITLEBAR ─────────────────────────────────────────────── -->
-      <header class="os-titlebar" role="banner">
-
-        <!-- LEFT: Traffic lights + terminal breadcrumb -->
-        <div class="os-titlebar__left">
-          <!-- macOS traffic-light dots -->
-          <div class="traffic-lights" aria-label="Window controls" role="img">
-            <span class="traffic-light traffic-light--close"  title="Close"></span>
-            <span class="traffic-light traffic-light--minimise" title="Minimise"></span>
-            <span class="traffic-light traffic-light--maximise" title="Maximise"></span>
-          </div>
-          <!-- Terminal-style breadcrumb -->
-          <code class="os-breadcrumb" aria-label="Current path">
-            <span class="os-breadcrumb__user">ishita</span><span class="os-breadcrumb__at">@</span><span class="os-breadcrumb__host">ritb</span><span class="os-breadcrumb__sep">:</span><span class="os-breadcrumb__path">~/portfolio</span><span class="os-breadcrumb__cursor">▋</span>
-          </code>
-        </div>
-
-        <!-- CENTRE: URL bar / window title (decorative) -->
-        <div class="os-titlebar__centre" aria-hidden="true">
-          <div class="os-url-bar">
-            <span class="os-url-bar__lock">🔒</span>
-            <span class="os-url-bar__url">ishita.design</span>
-          </div>
-        </div>
-
-        <!-- RIGHT: Folder-tab section nav + GitHub pill -->
-        <nav class="os-titlebar__right" aria-label="Section navigation">
-          <ul class="os-tab-nav" role="list" id="os-tab-nav">
-            <li>
-              <a href="#about"
-                 class="os-tab os-tab--blue"
-                 id="tab-about"
-                 data-section="about"
-                 aria-current="false"
-              >01. About</a>
-            </li>
-            <li>
-              <a href="#work"
-                 class="os-tab os-tab--yellow"
-                 id="tab-work"
-                 data-section="work"
-                 aria-current="false"
-              >02. Work</a>
-            </li>
-            <li>
-              <a href="#open-source"
-                 class="os-tab os-tab--mint"
-                 id="tab-open-source"
-                 data-section="open-source"
-                 aria-current="false"
-              >03. Open Source</a>
-            </li>
-            <li>
-              <a href="#leadership"
-                 class="os-tab os-tab--lavender"
-                 id="tab-leadership"
-                 data-section="leadership"
-                 aria-current="false"
-              >04. Leadership</a>
-            </li>
-            <li>
-              <a href="#contact"
-                 class="os-tab os-tab--coral"
-                 id="tab-contact"
-                 data-section="contact"
-                 aria-current="false"
-              >05. Contact</a>
-            </li>
-          </ul>
-
-          <!-- GitHub pill -->
-          <a
-            href="https://github.com/ishitaA0704"
-            class="os-github-pill"
-            id="os-github-pill"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ishita's GitHub profile (opens in new tab)"
-          >GitHub ↗</a>
-
-          <!-- Mobile hamburger (shown at ≤900px) -->
-          <button
-            class="nav-hamburger"
-            id="nav-hamburger"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-          >
-            <span class="nav-hamburger__bar"></span>
-            <span class="nav-hamburger__bar"></span>
-            <span class="nav-hamburger__bar"></span>
-          </button>
-        </nav>
-      </header>
-
-      <!-- Mobile drawer (inside window frame) -->
-      <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
-        <ul class="mobile-menu__links" role="list">
-          <li><a href="#about"       class="mobile-link">01. About</a></li>
-          <li><a href="#work"        class="mobile-link">02. Work</a></li>
-          <li><a href="#open-source" class="mobile-link">03. Open Source</a></li>
-          <li><a href="#leadership"  class="mobile-link">04. Leadership</a></li>
-          <li><a href="#contact"     class="mobile-link">05. Contact</a></li>
-          <li><a href="https://github.com/ishitaA0704" class="mobile-link" target="_blank" rel="noopener">GitHub ↗</a></li>
-        </ul>
+    <section class="section-pad about-section" id="about">
+      <div class="section-heading"><span class="section-number">01 //</span><h2>ABOUT</h2><span class="heading-rule"></span><span class="mono heading-note">BUILD / LEARN / SHIP</span></div>
+      <div class="about-grid">
+        <article class="notepad-card card-tape">
+          <span class="card-label mono">FIELD NOTES / 001</span>
+          <h3>what I'm building<br>right now <span class="scribble">↗</span></h3>
+          <svg class="arrow-svg" viewBox="0 0 180 55" aria-hidden="true"><path d="M8 38 C55 2, 107 8, 161 30"/><path d="M145 19 L163 30 L142 36"/></svg>
+          <p>Fault-tolerant Python and Flask backends, REST APIs, SQLite databases, and data pipelines that stay legible when the happy path disappears.</p>
+          <div class="education"><span class="mono tiny-label">EDUCATION</span><strong>Ramaiah Institute of Technology</strong><span>Bachelor of Engineering in Computer Science Engineering (Semester III)</span><span>Expected Aug 2029 · Bangalore, India</span><small>Relevant coursework: Data Structures (Self-taught, Python), Digital Circuit Design, Analog Circuit Design, Signals and Systems</small></div>
+        </article>
+        <article class="terminal-card card-tape">
+          <div class="terminal-head"><span><i></i><i></i><i></i></span><span class="mono">ishita@ritb:~$</span><span class="mono">LIVE</span></div>
+          <div class="terminal-body"><div class="terminal-output" id="terminal-output"></div><span class="prompt mono">ishita@ritb:~$</span><input id="terminal-input" aria-label="Terminal command" autocomplete="off" placeholder="type help"></div>
+          <div class="command-chips"><button data-command="cat focus.json">cat focus.json</button><button data-command="cat dsa.log">cat dsa.log</button><button data-command="whoami">whoami</button><button data-command="help">help</button></div>
+        </article>
       </div>
+      <div class="skill-matrix">
+        <div class="skill-block yellow"><span class="mono">LANGUAGES</span><p>Python · Java · C · SQL · JavaScript · HTML/CSS</p></div>
+        <div class="skill-block blue"><span class="mono">TECHNOLOGIES</span><p>Flask · SQLAlchemy · Pandas · NumPy · Matplotlib · Streamlit · Git/GitHub · VS Code · Supabase · Render</p></div>
+        <div class="skill-block mint"><span class="mono">CONCEPTS</span><p>REST APIs · WebSockets · Multi-threading · RAG Pipelines · Prompt Engineering · JSON Schema Function Calling · OTP Authentication · IPC · Database Normalization</p></div>
+        <div class="skill-block coral"><span class="mono">AI & TOOLS</span><p>Google Gemini API (2.5 Flash & Pro) · Bhashini STT/TTS API · Claude · Antigravity · Pydeck · Plotly · ReportLab · Chart.js</p></div>
+      </div>
+    </section>
 
-      <!-- ── OS WINDOW BODY — scrollable content area ───────────────── -->
-      <div class="os-window__body">
+    <section class="section-pad work-section" id="work">
+      <div class="section-heading"><span class="section-number">02 //</span><h2>FEATURED WORK</h2><span class="heading-rule"></span><span class="mono heading-note">SYSTEMS WITH RECEIPTS</span></div>
+      <div class="featured-grid">
+        <article class="project-card project-campex" data-project="campex"><div class="project-top"><span class="mono project-index">PROJECT / 001</span><span class="status-dot">LIVE SYSTEM</span></div><h3>CAMPEX</h3><p class="project-sub">Campus Power Management Dashboard</p><div class="schematic"><svg viewBox="0 0 440 150" role="img" aria-label="CAMPEX three agent debate architecture"><path class="flow" d="M80 57 H180 M260 57 H360 M220 81 V122 H360"/><rect x="14" y="35" width="130" height="44"/><rect x="155" y="35" width="130" height="44"/><rect x="315" y="35" width="110" height="44"/><text x="29" y="53">ECONOMIST</text><text x="29" y="68">AGENT</text><text x="170" y="53">SAFETY ENGINEER</text><text x="170" y="68">AGENT</text><text x="330" y="53">ARBITRATOR</text><text x="330" y="68">JSON VERDICT</text><text x="285" y="139">GRID LOAD ████░░ 68%</text></svg></div><div class="tag-row"><span>Python</span><span>Streamlit</span><span>Gemini API</span></div><button class="text-button inspect-btn">Inspect Spec Sheet ↗</button></article>
+        <article class="project-card project-sahakar" data-project="sahakar"><div class="project-top"><span class="mono project-index">PROJECT / 002</span><span class="status-dot">FIELD PILOT</span></div><h3>SAHAKAR SEVA</h3><p class="project-sub">Multilingual civic support kiosk</p><div class="schematic"><svg viewBox="0 0 440 150" role="img" aria-label="Sahakar Seva multilingual RAG architecture"><path class="flow" d="M92 57 H175 M265 57 H355 M220 78 V124"/><circle cx="53" cy="57" r="38"/><rect x="175" y="30" width="90" height="54"/><rect x="315" y="30" width="110" height="54"/><text x="27" y="52">HI · KN</text><text x="39" y="68">EN ~~~</text><text x="192" y="53">GEMINI</text><text x="188" y="68">RAG</text><text x="330" y="53">PUBLIC /</text><text x="330" y="68">PRIVATE JSON</text><text x="151" y="141">WS AUDIO → THERMAL PDF RECEIPT</text></svg></div><div class="tag-row"><span>Flask-SocketIO</span><span>Bhashini</span><span>ReportLab</span></div><button class="text-button inspect-btn">Inspect Spec Sheet ↗</button></article>
+      </div>
+      <div class="folder-stack">
+        <article class="folder folder-dark" data-project="pathfinder"><div><span class="mono">03 / CHROME EXTENSION</span><h3>PATHFINDER</h3><p>Gemini-powered YouTube focus filter with Flask REST API, offline fallback, and SQLite audit logs.</p></div><div class="folder-meta">MANIFEST V3<br>FLASK · GEMINI</div><button class="folder-open inspect-btn">↗</button></article>
+        <article class="folder folder-yellow" data-project="spendalytics"><div><span class="mono">04 / FULL-STACK APP</span><h3>SPENDALYTICS</h3><p>Expense tracker with budget alerts, ORM-backed SQLite, Chart.js insights, and cloud deployment.</p></div><div class="folder-meta">REST · SQLALCHEMY<br>CHART.JS</div><button class="folder-open inspect-btn">↗</button></article>
+        <article class="folder folder-white" data-project="netflix"><div><span class="mono">05 / IN PROGRESS</span><h3>NETFLIX SUBSCRIPTION ANALYSIS</h3><p>Pandas and NumPy churn analysis with Matplotlib, connected to a web frontend for end-to-end practice.</p></div><span class="progress-badge">IN PROGRESS</span><button class="folder-open inspect-btn">↗</button></article>
+      </div>
+    </section>
 
-        <!-- ══════════════════════════════════════════════════════════════
-             MAIN CONTENT
-        ═══════════════════════════════════════════════════════════════ -->
-        <main id="main-content">
+    <section class="section-pad opensource-section" id="opensource">
+      <div class="section-heading"><span class="section-number">03 //</span><h2>OPEN SOURCE</h2><span class="heading-rule"></span><span class="mono heading-note">CONTRIBUTION INDEX</span></div>
+      <div class="oss-intro"><div><span class="mono tiny-label">GIRLSCRIPT SUMMER OF CODE 2026</span><h3>Open Source Track</h3><p>May 2026 – Aug 2026 · Online</p></div><span class="oss-stamp">MERGED<br>WITH CARE</span></div>
+      <div class="metric-grid"><div class="metric yellow"><strong>#2,896</strong><span>Ranked out of 47,900+ participants</span></div><div class="metric blue"><strong>8 PRs</strong><span>Merged across 4 open-source repositories</span></div><div class="metric mint"><strong>3 Key Repos</strong><span>career-pilot · ReadmeForge · FinFlow</span></div></div>
+      <div class="contribution-list"><div class="contrib-row"><span class="mono">01</span><strong>career-pilot</strong><span>Job-search platform — URL-persisted filters, clear search, markdown community chat.</span></div><div class="contrib-row"><span class="mono">02</span><strong>ReadmeForge & FinFlow</strong><span>Fixed URL validation in the editor and a value-overflow bug on a dashboard card.</span></div><div class="contrib-row"><span class="mono">03</span><strong>Documentation</strong><span>Improved docstrings, CONTRIBUTING.md, and React + Vite README.</span></div></div>
+    </section>
 
-          <!-- ── HERO ─────────────────────────────────────────────────── -->
-          <section
-            id="hero"
-            class="section section--hero"
-            aria-label="Hero — introduction"
-          >
-            <!-- JS will render hero content here -->
-            <div class="hero__inner"></div>
-          </section>
+    <section class="section-pad beyond-section" id="beyond">
+      <div class="section-heading"><span class="section-number">04 //</span><h2>BEYOND CODE</h2><span class="heading-rule"></span><span class="mono heading-note">THE OTHER SYSTEMS</span></div>
+      <div class="index-cards"><article class="index-card coral card-tape"><span class="mono">01 / COMMUNITY</span><h3>DeepStation RIT</h3><p><strong>Core Member & Organizer</strong> · Jan 2026 – Present</p><p>Built and launched the club's community website; co-organized a Google-backed hackathon with 100 competing teams.</p></article><article class="index-card blue card-tape"><span class="mono">02 / DEBATE</span><h3>DebSoc</h3><p><strong>Core Member</strong></p><p>Active in British Parliamentary debate. Competed in multiple tournaments; reached <strong>Eighth-Breaking Team at Tarkash BPD 2026.</strong></p></article><article class="index-card mint card-tape"><span class="mono">03 / IEEE RITB</span><h3>TEMS & MTTS Chapters</h3><p><strong>Member · Jan 2026 – Present</strong></p><p>Helped organize technical events and antenna-technology initiatives, building event-planning and team-coordination skills.</p></article></div>
+    </section>
 
-          <!-- ── ABOUT ────────────────────────────────────────────────── -->
-          <section
-            id="about"
-            class="section section--about"
-            aria-labelledby="about-heading"
-          >
-            <h2 id="about-heading" class="section__heading sr-only">About</h2>
-            <!-- JS will render about content here -->
-            <div class="about__inner"></div>
-          </section>
+    <section class="contact-section" id="contact"><div class="contact-badge">^_^</div><span class="mono contact-kicker">05 // OPEN CHANNEL</span><h2>LET'S TALK</h2><div class="contact-note"><span class="mono tiny-label">DROP A LINE / MAKE A PLAN</span><p>Have a backend problem, a systems question, or a good debate premise?</p><div class="contact-actions"><button class="button button-ink copy-email" data-email="ishitaagarwal3004@gmail.com">Copy Email ↗</button><a class="button button-ink" href="https://github.com/ishitaA0704" target="_blank" rel="noreferrer">GitHub ↗</a><a class="button button-ink" href="https://linkedin.com/in/ishita-agarwal-aa854536" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="button button-ink" href="tel:8291134595">8291134595 ↗</a></div><span class="copy-status" aria-live="polite"></span></div><footer><span>© 2026 ISHITA AGARWAL</span><span class="mono">BUILT WITH HTML / CSS / JS</span><a href="#top">BACK TO TOP ↑</a></footer></section>
+  </main>
 
-          <!-- ── FEATURED WORKS ────────────────────────────────────────── -->
-          <section
-            id="work"
-            class="section section--work"
-            aria-labelledby="work-heading"
-          >
-            <h2 id="work-heading" class="section__heading sr-only">Featured Works</h2>
-            <!-- JS will render project cards here -->
-            <div class="work__inner"></div>
-          </section>
-
-          <!-- ── OPEN SOURCE ───────────────────────────────────────────── -->
-          <section
-            id="open-source"
-            class="section section--open-source"
-            aria-labelledby="oss-heading"
-          >
-            <h2 id="oss-heading" class="section__heading sr-only">Open Source</h2>
-            <!-- JS will render OSS contributions here -->
-            <div class="oss__inner"></div>
-          </section>
-
-          <!-- ── LEADERSHIP ────────────────────────────────────────────── -->
-          <section
-            id="leadership"
-            class="section section--leadership"
-            aria-labelledby="leadership-heading"
-          >
-            <h2 id="leadership-heading" class="section__heading sr-only">Leadership</h2>
-            <!-- JS will render leadership content here -->
-            <div class="leadership__inner"></div>
-          </section>
-
-          <!-- ── CONTACT ───────────────────────────────────────────────── -->
-          <section
-            id="contact"
-            class="section section--contact"
-            aria-labelledby="contact-heading"
-          >
-            <h2 id="contact-heading" class="section__heading sr-only">Contact</h2>
-            <!-- JS will render contact panel here -->
-            <div class="contact__inner"></div>
-          </section>
-
-        </main>
-
-        <!-- ══════════════════════════════════════════════════════════════
-             SITE FOOTER
-        ═══════════════════════════════════════════════════════════════ -->
-        <footer class="site-footer" role="contentinfo">
-          <p class="footer__copy">
-            <span class="footer__copy-text">Crafted with obsession by Ishita</span>
-            <span class="footer__year" id="footer-year"></span>
-          </p>
-        </footer>
-
-      </div><!-- /.os-window__body -->
-    </div><!-- /.os-window -->
-
-    <!-- ── Script (deferred — runs after HTML parse) ──────────────── -->
-    <script src="script.js" defer></script>
-
-  </body>
+  <dialog id="spec-dialog"><div class="dialog-paper"><button class="dialog-close" aria-label="Close specification">×</button><span class="mono tiny-label" id="dialog-index">SPEC SHEET / 001</span><h2 id="dialog-title">CAMPEX</h2><p id="dialog-summary"></p><div class="dialog-columns"><div><h3>Architecture</h3><ul id="dialog-architecture"></ul></div><div><h3>Tradeoffs & stack</h3><ul id="dialog-tradeoffs"></ul><div id="dialog-tags" class="tag-row"></div></div></div><a id="dialog-link" class="button button-dark" href="https://github.com/ishitaA0704" target="_blank" rel="noreferrer">View GitHub ↗</a></div></dialog>
+  <script src="script.js"></script>
+</body>
 </html>
