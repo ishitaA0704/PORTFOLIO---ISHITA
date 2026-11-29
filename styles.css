@@ -1141,3 +1141,665 @@
   .text-hand--hero  { font-size: var(--step-4); }
 
 } /* end @layer components — typography */
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   COMMIT 3 — HERO · ABOUT · SKILL MATRIX
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 12. HERO SECTION ─────────────────────────────────────────────────────── */
+@layer sections {
+
+  /* Full-viewport hero — vertically centred */
+  .section--hero {
+    min-height:   calc(100svh - var(--os-titlebar-h));
+    display:      flex;
+    flex-direction: column;
+    align-items:  center;
+    justify-content: center;
+    padding-block: var(--space-4xl) var(--space-3xl);
+    padding-inline: var(--grid-gutter);
+    position:     relative;
+    overflow:     visible;
+    text-align:   center;
+  }
+
+  /* ── Sticker orbit — absolutely positioned sticker cloud ── */
+  .hero-stickers {
+    position:     absolute;
+    inset:        0;
+    pointer-events: none;   /* stickers are decorative; CTAs remain clickable */
+    z-index:      var(--z-raised);
+  }
+
+  /* Individual sticker pill */
+  .hero-sticker {
+    position:     absolute;
+    display:      inline-flex;
+    align-items:  center;
+    gap:          6px;
+    font-family:  var(--font-mono);
+    font-size:    0.72rem;
+    font-weight:  700;
+    letter-spacing: 0.04em;
+    padding:      6px 14px;
+    border:       var(--border-std);
+    border-radius: 100px;             /* pill shape */
+    box-shadow:   var(--shadow-resting);
+    white-space:  nowrap;
+    pointer-events: auto;             /* stickers ARE individually hoverable */
+    cursor:       default;
+    user-select:  none;
+    will-change:  transform;
+    /* Spring physics applied via inline transition in JS on hover */
+    transition:
+      transform  var(--duration-mid) var(--ease-snap),
+      box-shadow var(--duration-fast) var(--ease-smooth);
+  }
+
+  .hero-sticker:hover {
+    box-shadow: var(--shadow-hover-lg);
+    z-index:    30;
+  }
+
+  /* Sticker colour variants */
+  .hero-sticker--yellow   { background: var(--yellow);   }
+  .hero-sticker--blue     { background: var(--blue);     }
+  .hero-sticker--mint     { background: var(--mint);     }
+  .hero-sticker--coral    { background: var(--coral);    }
+  .hero-sticker--lavender { background: var(--lavender); }
+  .hero-sticker--white    { background: var(--surface-white); }
+
+  /* ── Hero content column ── */
+  .hero-content {
+    position:   relative;
+    z-index:    var(--z-raised);
+    display:    flex;
+    flex-direction: column;
+    align-items: center;
+    gap:        var(--space-xl);
+    max-width:  760px;
+    width:      100%;
+  }
+
+  /* ── Name plate card ── */
+  .hero-nameplate {
+    display:       inline-block;
+    background:    var(--surface-white);
+    border:        2px solid var(--ink);
+    border-radius: var(--border-radius);
+    box-shadow:    var(--shadow-resting-lg);
+    padding:       var(--space-md) var(--space-2xl);
+    position:      relative;
+  }
+
+  .hero-nameplate__name {
+    font-family:    var(--font-display);
+    font-size:      clamp(2.4rem, 7vw, 5.5rem);
+    line-height:    0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color:          var(--ink);
+  }
+
+  /* Thin tape strip on nameplate */
+  .hero-nameplate::before {
+    content:  '';
+    position: absolute;
+    top:      -11px;
+    left:     50%;
+    transform: translateX(-50%) rotate(-1.2deg);
+    width:    100px;
+    height:   22px;
+    background: var(--tape-cream);
+    border:   1px solid rgba(0,0,0,0.07);
+    clip-path: polygon(0% 0%, 4px 50%, 0% 100%, 100% 100%, calc(100% - 4px) 50%, 100% 0%);
+    z-index:  var(--z-tape);
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px),
+      linear-gradient(180deg, var(--tape-cream), var(--tape-cream));
+  }
+
+  /* ── Hero headline ── */
+  .hero-headline {
+    font-family:    var(--font-display);
+    font-size:      clamp(1.6rem, 4vw, 2.9rem);
+    line-height:    1.05;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    color:          var(--ink);
+    max-width:      18ch;
+    text-align:     center;
+  }
+
+  /* Yellow highlight on "backend & AI" phrase */
+  .hero-headline mark {
+    background:    var(--yellow);
+    color:         var(--ink);
+    padding:       2px 6px;
+    border-radius: var(--border-radius);
+    font-style:    normal;
+  }
+
+  /* ── Hero subtext ── */
+  .hero-subtext {
+    font-family:  var(--font-body);
+    font-size:    var(--step-0);
+    line-height:  1.7;
+    color:        var(--ink);
+    opacity:      0.75;
+    max-width:    54ch;
+    text-align:   center;
+  }
+
+  /* ── Hero CTA row ── */
+  .hero-cta-row {
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        var(--space-md);
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Hero social links — monospace underline style ── */
+  .hero-links {
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        var(--space-md) var(--space-xl);
+    justify-content: center;
+    margin-top: var(--space-sm);
+  }
+
+  .hero-link {
+    font-family:    var(--font-mono);
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.04em;
+    color:          var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    opacity:        0.7;
+    transition:     opacity var(--duration-fast) var(--ease-smooth);
+  }
+  .hero-link:hover { opacity: 1; }
+
+} /* end @layer sections — hero */
+
+
+/* ── 13. ABOUT SECTION ────────────────────────────────────────────────────── */
+@layer sections {
+
+  .section--about {
+    padding-block: var(--space-3xl);
+    padding-inline: var(--grid-gutter);
+  }
+
+  .about__inner {
+    max-width:     var(--max-content-width);
+    margin-inline: auto;
+  }
+
+  /* Section eyebrow label */
+  .about-eyebrow {
+    font-family:    var(--font-mono);
+    font-size:      var(--step--1);
+    font-weight:    700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display:        inline-flex;
+    align-items:    center;
+    gap:            var(--space-sm);
+    margin-bottom:  var(--space-xl);
+  }
+
+  .about-eyebrow__num {
+    font-family:  var(--font-display);
+    font-size:    var(--step-2);
+    line-height:  1;
+    opacity:      0.25;
+  }
+
+  .about-eyebrow__slash {
+    opacity: 0.4;
+    padding-inline: 2px;
+  }
+
+  /* ── Split layout ── */
+  .about-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:    var(--space-2xl);
+    align-items: start;
+  }
+
+  /* ── LEFT: Lined notepad card ── */
+  .notepad-card {
+    background:    var(--surface-white);
+    border:        2px solid var(--ink);
+    border-radius: var(--border-radius-lg);
+    box-shadow:    var(--shadow-resting-lg);
+    padding:       var(--space-xl) var(--space-xl) var(--space-xl) calc(var(--space-xl) + 28px);
+    transform:     rotate(-1deg);
+    position:      relative;
+    /* Red margin line — classic notepad */
+    background-image:
+      linear-gradient(to right, #FFB5A7 1px, transparent 1px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        #E8E6DF 31px,
+        #E8E6DF 32px
+      );
+    background-size: 28px 100%, 100% 32px;
+    background-position: 28px 0, 0 0;
+    line-height: 32px; /* sync text to ruled lines */
+  }
+
+  /* Tape strip on notepad top */
+  .notepad-card::before {
+    content:  '';
+    position: absolute;
+    top:      -13px;
+    left:     40px;
+    width:    90px;
+    height:   24px;
+    background: var(--tape-cream);
+    border:   1px solid rgba(0,0,0,0.07);
+    clip-path: polygon(0% 0%, 4px 50%, 0% 100%, 100% 100%, calc(100% - 4px) 50%, 100% 0%);
+    rotate:   -3deg;
+    z-index:  var(--z-tape);
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px),
+      linear-gradient(180deg, var(--tape-cream), var(--tape-cream));
+  }
+
+  /* Second tape strip (right side) */
+  .notepad-card::after {
+    content:  '';
+    position: absolute;
+    top:      -10px;
+    right:    50px;
+    width:    70px;
+    height:   22px;
+    background: var(--tape-cream);
+    border:   1px solid rgba(0,0,0,0.06);
+    clip-path: polygon(0% 0%, 4px 50%, 0% 100%, 100% 100%, calc(100% - 4px) 50%, 100% 0%);
+    rotate:   2.5deg;
+    z-index:  var(--z-tape);
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px),
+      linear-gradient(180deg, var(--tape-cream), var(--tape-cream));
+  }
+
+  /* Notepad spiral holes */
+  .notepad-holes {
+    position:  absolute;
+    left:      10px;
+    top:       var(--space-lg);
+    bottom:    var(--space-lg);
+    display:   flex;
+    flex-direction: column;
+    gap:       28px;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .notepad-hole {
+    width:         14px;
+    height:        14px;
+    border-radius: 50%;
+    background:    var(--bg-paper);
+    border:        2px solid var(--grid-line);
+    flex-shrink:   0;
+  }
+
+  /* Notepad handwritten header */
+  .notepad-header {
+    font-family:  var(--font-hand);
+    font-size:    var(--step-2);
+    font-weight:  700;
+    color:        var(--ink);
+    line-height:  32px;
+    margin-bottom: var(--space-sm);
+    display:      flex;
+    align-items:  center;
+    gap:          var(--space-sm);
+  }
+
+  /* Inline SVG arrow next to header */
+  .notepad-arrow {
+    display:    inline-block;
+    width:      36px;
+    height:     24px;
+    flex-shrink: 0;
+  }
+
+  /* Notepad body text — synced to ruled lines */
+  .notepad-body {
+    font-family: var(--font-body);
+    font-size:   var(--step-0);
+    line-height: 32px;
+    color:       var(--ink);
+    max-width:   100%;
+  }
+
+  .notepad-body p {
+    margin-bottom: 0;
+    max-width:     100%;
+  }
+
+  /* ── Education mini-card inside notepad ── */
+  .edu-card {
+    margin-top:    var(--space-lg);
+    padding:       var(--space-md);
+    background:    rgba(165, 216, 255, 0.18);
+    border:        1.5px solid var(--blue);
+    border-radius: var(--border-radius);
+    line-height:   1.5; /* override notepad line-height for dense card */
+  }
+
+  .edu-card__school {
+    font-family:  var(--font-body);
+    font-size:    var(--step-0);
+    font-weight:  700;
+    color:        var(--ink);
+  }
+
+  .edu-card__degree {
+    font-family:  var(--font-mono);
+    font-size:    var(--step--1);
+    color:        var(--ink);
+    opacity:      0.7;
+    margin-top:   2px;
+  }
+
+  .edu-card__meta {
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        var(--space-xs) var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  .edu-card__meta-item {
+    font-family:    var(--font-mono);
+    font-size:      0.68rem;
+    font-weight:    600;
+    display:        inline-flex;
+    align-items:    center;
+    gap:            4px;
+    color:          var(--ink);
+    opacity:        0.65;
+    letter-spacing: 0.03em;
+  }
+
+  .edu-card__coursework {
+    margin-top:  var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top:  1px solid rgba(165, 216, 255, 0.4);
+  }
+
+  .edu-card__coursework-label {
+    font-family:    var(--font-mono);
+    font-size:      0.65rem;
+    font-weight:    700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color:          var(--ink);
+    opacity:        0.5;
+    margin-bottom:  var(--space-xs);
+  }
+
+  .edu-card__courses {
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       var(--space-xs);
+  }
+
+  /* ── RIGHT: Code polaroid card ── */
+  .polaroid-card {
+    background:    var(--folder-dark);
+    border:        2px solid var(--ink);
+    border-radius: var(--border-radius-lg);
+    box-shadow:    var(--shadow-resting-lg);
+    padding:       0;
+    transform:     rotate(2deg);
+    position:      relative;
+    overflow:      hidden;
+  }
+
+  /* Tape strip on polaroid */
+  .polaroid-card::before {
+    content:  '';
+    position: absolute;
+    top:      -12px;
+    right:    60px;
+    width:    80px;
+    height:   22px;
+    background: var(--tape-cream);
+    border:   1px solid rgba(0,0,0,0.07);
+    clip-path: polygon(0% 0%, 4px 50%, 0% 100%, 100% 100%, calc(100% - 4px) 50%, 100% 0%);
+    rotate:   2deg;
+    z-index:  var(--z-tape);
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 9px),
+      linear-gradient(180deg, var(--tape-cream), var(--tape-cream));
+  }
+
+  /* Terminal title bar */
+  .terminal-bar {
+    display:        flex;
+    align-items:    center;
+    gap:            var(--space-md);
+    padding:        var(--space-sm) var(--space-md);
+    background:     #2a2a2a;
+    border-bottom:  1px solid #3a3a3a;
+  }
+
+  .terminal-bar__dots {
+    display: flex;
+    gap:     5px;
+  }
+
+  .terminal-bar__dot {
+    width:         10px;
+    height:        10px;
+    border-radius: 50%;
+    display:       block;
+  }
+
+  .terminal-bar__dot--red   { background: #FF5F56; }
+  .terminal-bar__dot--amber { background: #FFBD2E; }
+  .terminal-bar__dot--green { background: #27C93F; }
+
+  .terminal-bar__title {
+    font-family:  var(--font-mono);
+    font-size:    0.68rem;
+    color:        rgba(255,255,255,0.45);
+    flex:         1;
+    text-align:   center;
+    letter-spacing: 0.03em;
+  }
+
+  /* Terminal body */
+  .terminal-body {
+    padding:    var(--space-lg) var(--space-lg);
+    font-family: var(--font-mono);
+    font-size:  0.75rem;
+    line-height: 1.8;
+    color:      #c8d3d5;
+    min-height: 320px;
+  }
+
+  .terminal-prompt {
+    color: #27C93F;
+    font-weight: 600;
+    display: block;
+    margin-bottom: var(--space-xs);
+  }
+
+  .terminal-prompt span { color: #A5D8FF; }
+
+  /* blinking cursor inside terminal */
+  @keyframes term-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  .terminal-cursor {
+    display:   inline-block;
+    width:     8px;
+    height:    1em;
+    background: #c8d3d5;
+    vertical-align: text-bottom;
+    animation: term-blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+
+  /* Terminal JSON output colours */
+  .t-key     { color: #A5D8FF; }  /* blue   — JSON key    */
+  .t-str     { color: #B8E0C8; }  /* mint   — string val  */
+  .t-arr     { color: #F6D55C; }  /* yellow — array/list  */
+  .t-comment { color: rgba(255,255,255,0.3); font-style: italic; }
+  .t-next    { color: #FFB5A7; }  /* coral  — "Next" key  */
+  .t-punc    { color: rgba(255,255,255,0.5); }
+
+  /* Polaroid caption strip */
+  .polaroid-caption {
+    font-family:  var(--font-hand);
+    font-size:    var(--step-1);
+    font-weight:  600;
+    text-align:   center;
+    padding:      var(--space-md);
+    background:   #1a1a1a;
+    color:        rgba(255,255,255,0.5);
+    border-top:   1px solid #2a2a2a;
+    letter-spacing: 0.03em;
+  }
+
+} /* end @layer sections — about */
+
+
+/* ── 14. SKILL MATRIX ─────────────────────────────────────────────────────── */
+@layer sections {
+
+  .skill-matrix {
+    margin-top:   var(--space-3xl);
+    padding-top:  var(--space-xl);
+    border-top:   2px solid var(--ink);
+  }
+
+  .skill-matrix__eyebrow {
+    font-family:    var(--font-mono);
+    font-size:      var(--step--1);
+    font-weight:    700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color:          var(--ink);
+    opacity:        0.5;
+    margin-bottom:  var(--space-lg);
+  }
+
+  /* Four-column category grid */
+  .skill-matrix__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:    var(--space-lg);
+    align-items: start;
+  }
+
+  /* One category column */
+  .skill-col {
+    display:       flex;
+    flex-direction: column;
+    gap:           var(--space-sm);
+  }
+
+  .skill-col__label {
+    font-family:    var(--font-mono);
+    font-size:      0.65rem;
+    font-weight:    800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding:        4px 10px;
+    border:         1.5px solid var(--ink);
+    border-radius:  var(--border-radius);
+    display:        inline-block;
+    margin-bottom:  var(--space-xs);
+  }
+
+  /* Category accent colours */
+  .skill-col--lang    .skill-col__label { background: var(--yellow);   }
+  .skill-col--tech    .skill-col__label { background: var(--blue);     }
+  .skill-col--concept .skill-col__label { background: var(--mint);     }
+  .skill-col--ai      .skill-col__label { background: var(--coral);    }
+
+  .skill-col__tags {
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       var(--space-xs);
+  }
+
+  /* Skill pill inside matrix */
+  .skill-pill {
+    font-family:    var(--font-mono);
+    font-size:      0.65rem;
+    font-weight:    600;
+    letter-spacing: 0.03em;
+    padding:        4px 9px;
+    border:         1.5px solid var(--ink);
+    border-radius:  100px;
+    white-space:    nowrap;
+    transition:
+      transform  var(--duration-fast) var(--ease-snap),
+      box-shadow var(--duration-fast) var(--ease-smooth);
+  }
+
+  .skill-pill:hover {
+    transform:  translateY(-2px);
+    box-shadow: var(--shadow-resting-sm);
+  }
+
+  /* Colour tints per category */
+  .skill-col--lang    .skill-pill { background: rgba(246,213,92,  0.22); }
+  .skill-col--tech    .skill-pill { background: rgba(165,216,255, 0.22); }
+  .skill-col--concept .skill-pill { background: rgba(184,224,200, 0.22); }
+  .skill-col--ai      .skill-pill { background: rgba(255,181,167, 0.22); }
+
+  /* Lavender accent for AI sub-items (Antigravity, Claude etc.) */
+  .skill-pill--lavender { background: rgba(216,180,254, 0.28) !important; }
+
+} /* end @layer sections — skill matrix */
+
+
+/* ── 15. COMMIT 3 RESPONSIVE ──────────────────────────────────────────────── */
+@layer responsive {
+
+  /* Hero stickers hidden on small screens to avoid clutter */
+  @media (max-width: 768px) {
+    .hero-stickers { display: none; }
+    .section--hero { padding-block: var(--space-2xl); }
+    .hero-nameplate__name { font-size: clamp(1.8rem, 10vw, 2.8rem); }
+    .hero-headline { font-size: clamp(1.3rem, 5vw, 1.9rem); }
+  }
+
+  /* About split → single column */
+  @media (max-width: 860px) {
+    .about-split { grid-template-columns: 1fr; }
+    .notepad-card { transform: none; }
+    .polaroid-card { transform: none; }
+  }
+
+  /* Skill matrix 4→2 columns */
+  @media (max-width: 860px) {
+    .skill-matrix__grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Skill matrix 2→1 column */
+  @media (max-width: 480px) {
+    .skill-matrix__grid { grid-template-columns: 1fr; }
+  }
+
+} /* end @layer responsive — commit 3 */
+

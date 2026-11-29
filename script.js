@@ -1,4 +1,4 @@
-/* script.js — Commit 2: OS browser frame + scroll-spy folder tabs + typography
+/* script.js — Commit 3: Hero sticker physics · About notepad/polaroid · Skill Matrix
  * Zero frameworks · Zero npm · ES6+ Vanilla JS
  * ─────────────────────────────────────────────────────────────────────────── */
 
@@ -16,45 +16,93 @@ const PORTFOLIO_DATA = {
 
   /* ── Personal / Meta ───────────────────────────────────────────────────── */
   meta: {
-    name:         'Ishita',
-    headline:     'I design software that\ngets out of your way.',
-    tagline:      'Product designer & creative technologist',
-    location:     'Mumbai, India 🇮🇳',
+    name:         'Ishita Agarwal',
+    headline:     'I build backend & AI systems\nthat get out of the way.',
+    tagline:      'CSE student · Backend & AI systems engineer',
+    location:     'Bangalore, India 🇮🇳',
     availability: 'Open to opportunities',
     pronouns:     'she / her',
-    email:        'hello@ishita.design',
+    email:        'ishitaagarwal3004@gmail.com',
+    github:       'https://github.com/ishitaA0704',
+    linkedin:     'https://linkedin.com/in/ishita-agarwal-aa854536a',
     resumeUrl:    '#',
   },
 
   /* ── Social / Links ────────────────────────────────────────────────────── */
   socials: [
-    { label: 'GitHub',   href: 'https://github.com/',    icon: 'github'   },
-    { label: 'Dribbble', href: 'https://dribbble.com/',  icon: 'dribbble' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/',  icon: 'linkedin' },
-    { label: 'Twitter',  href: 'https://twitter.com/',   icon: 'twitter'  },
+    { label: 'github.com/ishitaA0704',                        href: 'https://github.com/ishitaA0704',                       icon: 'github'   },
+    { label: 'linkedin.com/in/ishita-agarwal-aa854536a',      href: 'https://linkedin.com/in/ishita-agarwal-aa854536a',     icon: 'linkedin' },
+    { label: 'ishitaagarwal3004@gmail.com',                   href: 'mailto:ishitaagarwal3004@gmail.com',                   icon: 'email'    },
+  ],
+
+  /* ── Hero Stickers ─────────────────────────────────────────────────────── */
+  heroStickers: [
+    { text: 'Python',          color: 'yellow',   top: '12%', left: '6%',   rotate: '-8deg'  },
+    { text: 'Multi-Agent AI',  color: 'blue',     top: '8%',  left: '72%',  rotate: '6deg'   },
+    { text: 'Backend & APIs',  color: 'mint',     top: '72%', left: '5%',   rotate: '-5deg'  },
+    { text: 'RITB CSE \'29',   color: 'coral',    top: '76%', left: '70%',  rotate: '7deg'   },
+    { text: 'Flask',           color: 'lavender', top: '22%', left: '82%',  rotate: '-4deg'  },
+    { text: 'Open Source',     color: 'yellow',   top: '60%', left: '80%',  rotate: '5deg'   },
+    { text: 'Gemini API',      color: 'mint',     top: '15%', left: '18%',  rotate: '3deg'   },
+    { text: 'WebSockets',      color: 'blue',     top: '80%', left: '40%',  rotate: '-6deg'  },
   ],
 
   /* ── About Section ─────────────────────────────────────────────────────── */
   about: {
-    sectionLabel: 'What\'s up',
+    sectionLabel: 'what I\'m building right now',
     bio: [
-      'I\'m a product designer who gets a little too excited about making complicated things feel simple.',
-      'I care about the small details, the edge cases, emergent insights, and staying calm that someone\'s day wasn\'t ruined.',
+      'I build fault-tolerant Python/Flask backends and multi-agent Gemini workflows. I care about the architecture holding up under real load, the edge cases that crash production at 2am, and the feedback loop that makes systems feel instantaneous.',
+      'Currently a Semester III CSE student at Ramaiah Institute of Technology, Bangalore — self-teaching DSA in parallel with coursework, shipping open-source projects, and obsessing over multi-agent AI pipelines.',
     ],
-    role:         'Interaction Design',
-    skills: [
-      { label: 'Figma',         color: 'blue'     },
-      { label: 'Prototyping',   color: 'yellow'   },
-      { label: 'React',         color: 'mint'     },
-      { label: 'TypeScript',    color: 'lavender' },
-      { label: 'CSS / Animation', color: 'coral' },
-      { label: 'User Research', color: 'blue'     },
-      { label: 'Design Systems',color: 'yellow'   },
+    education: {
+      school:   'Ramaiah Institute of Technology',
+      degree:   'B.E. in Computer Science Engineering',
+      semester: 'Semester III',
+      expected: 'Expected Aug 2029',
+      location: 'Bangalore, India',
+      courses:  [
+        'Data Structures (Self-taught, Python)',
+        'Digital Circuit Design',
+        'Analog Circuit Design',
+        'Signals and Systems',
+      ],
+    },
+    /* Terminal code card — DSA progress & currently learning */
+    terminal: {
+      prompt:  'ishita@ritb:~$ cat focus.json',
+      dsa: {
+        done: ['Arrays', 'Sorting', 'Searching', 'Hashing'],
+        next: ['Trees', 'Graphs', 'DP'],
+      },
+      learning: [
+        'NumPy', 'Pandas', 'Matplotlib', 'SQL',
+        'Large Language Models (LLMs)', 'RAG',
+        'Machine Learning basics', 'Deployment',
+      ],
+    },
+  },
+
+  /* ── Skill Matrix ───────────────────────────────────────────────────────── */
+  skills: {
+    languages: ['Python', 'Java', 'C', 'SQL', 'JavaScript', 'HTML/CSS'],
+    technologies: [
+      'Flask', 'SQLAlchemy', 'Pandas', 'NumPy', 'Matplotlib',
+      'Streamlit', 'Git/GitHub', 'VS Code', 'Supabase', 'Render',
     ],
-    /* Stats / metrics displayed in the about section */
-    stats: [
-      { value: '47%',  label: 'avg. task-completion lift' },
-      { value: '-55%', label: 'support ticket reduction'  },
+    concepts: [
+      'REST APIs', 'WebSockets', 'Multi-threading', 'RAG Pipelines',
+      'Prompt Engineering', 'JSON Schema Function Calling',
+      'OTP Authentication', 'IPC', 'Database Normalization',
+    ],
+    aiTools: [
+      { label: 'Google Gemini API (2.5 Flash & Pro)', color: 'coral' },
+      { label: 'Bhashini STT/TTS API',               color: 'coral' },
+      { label: 'Claude',                             color: 'lavender' },
+      { label: 'Antigravity',                        color: 'lavender' },
+      { label: 'Pydeck',                             color: 'coral' },
+      { label: 'Plotly',                             color: 'coral' },
+      { label: 'ReportLab',                          color: 'coral' },
+      { label: 'Chart.js',                           color: 'coral' },
     ],
   },
 
@@ -428,6 +476,86 @@ function initFooter() {
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   8. HERO STICKER SPRING PHYSICS  (Commit 3)
+   ───────────────────────────────────────────────────────────────────────────
+   Tracks mouse position relative to each sticker's centre and applies a
+   spring-attracted transform so stickers subtly lean toward the cursor.
+   Uses CSS cubic-bezier(0.34, 1.56, 0.64, 1) spring for bounce-back.
+═══════════════════════════════════════════════════════════════════════════ */
+
+function initHeroStickerPhysics() {
+  const section  = $('.section--hero');
+  const stickers = $$('.hero-sticker');
+  if (!section || !stickers.length || STATE.reducedMotion) return;
+
+  /* Max displacement in px — stickers don't wander too far */
+  const MAX_SHIFT = 14;
+  /* Spring ease applied via inline style transition */
+  const SPRING = `cubic-bezier(0.34, 1.56, 0.64, 1)`;
+
+  /**
+   * Map sticker base position (centre of element) so we can compute
+   * vector from cursor to each sticker.
+   */
+  function getStickerCenter(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width  / 2,
+             y: r.top  + r.height / 2 };
+  }
+
+  /* Throttled mousemove handler */
+  let rafId = null;
+
+  function onMouseMove(e) {
+    if (rafId) return; /* skip if previous frame still pending */
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      stickers.forEach(sticker => {
+        const center = getStickerCenter(sticker);
+        /* Vector from sticker-centre to cursor */
+        const dx = e.clientX - center.x;
+        const dy = e.clientY - center.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        /* Attraction falls off with distance — closest stickers move most */
+        const influence = Math.max(0, 1 - dist / 420);
+        const shiftX = clamp(dx * influence * 0.18, -MAX_SHIFT, MAX_SHIFT);
+        const shiftY = clamp(dy * influence * 0.18, -MAX_SHIFT, MAX_SHIFT);
+
+        /* Keep original CSS rotation, only add translate */
+        const baseRotate = sticker.style.rotate || '0deg';
+        sticker.style.transition = `transform 350ms ${SPRING}`;
+        sticker.style.transform  = `translate(${shiftX}px, ${shiftY}px)`;
+      });
+    });
+  }
+
+  /* Spring-snap stickers back to origin on mouse leave */
+  function onMouseLeave() {
+    stickers.forEach(sticker => {
+      sticker.style.transition = `transform 600ms ${SPRING}`;
+      sticker.style.transform  = 'translate(0px, 0px)';
+    });
+  }
+
+  /* Individual sticker hover — pop-up spring */
+  stickers.forEach(sticker => {
+    sticker.addEventListener('mouseenter', () => {
+      sticker.style.transition = `transform 220ms ${SPRING}, box-shadow 120ms ease`;
+      sticker.style.transform  = `translate(0px, -6px) scale(1.08)`;
+    });
+    sticker.addEventListener('mouseleave', () => {
+      sticker.style.transition = `transform 400ms ${SPRING}`;
+      sticker.style.transform  = 'translate(0px, 0px) scale(1)';
+    });
+  });
+
+  section.addEventListener('mousemove',  onMouseMove,  { passive: true });
+  section.addEventListener('mouseleave', onMouseLeave, { passive: true });
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
    7. OS TITLEBAR SCROLL SHADOW  (Commit 2)
    ───────────────────────────────────────────────────────────────────────────
    Applies a frosted-glass backdrop to the OS titlebar once the user
@@ -448,56 +576,241 @@ function initNavScrollShadow() {
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   8. SECTION RENDER STUBS
+   8. SECTION RENDER FUNCTIONS
    ───────────────────────────────────────────────────────────────────────────
-   Placeholder render functions — each will be fully fleshed out in
-   Commits 2–5. For Commit 1 we just insert a minimal content stub so
-   the page isn't blank and anchor links work.
+   Commit 3: renderHero + renderAbout fully implemented.
+   Commits 4–5: work, oss, leadership, contact stubs replaced next.
 ═══════════════════════════════════════════════════════════════════════════ */
 
 /**
- * Render hero section stub.
- * Full implementation: Commit 2.
+ * Render hero section — Commit 3 full implementation.
+ * Nameplate · Floating stickers · Headline · Subtext · CTAs · Links
  */
 function renderHero() {
   const container = $('.hero__inner');
   if (!container) return;
 
-  /* Minimal content so section is taller than viewport for scrolling */
+  const { meta, socials, heroStickers } = PORTFOLIO_DATA;
+
+  /* Build sticker HTML */
+  const stickersHTML = heroStickers.map((s, i) => `
+    <span
+      class="hero-sticker hero-sticker--${s.color}"
+      data-sticker="${i}"
+      style="top:${s.top}; left:${s.left}; rotate:${s.rotate};"
+      aria-hidden="true"
+    >${s.text}</span>
+  `).join('');
+
+  /* Social links row */
+  const linksHTML = socials.map(s => `
+    <a href="${s.href}" class="hero-link"
+       ${s.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+      ${s.label}
+    </a>
+  `).join('');
+
   container.innerHTML = `
-    <div class="hero-stub">
-      <p class="eyebrow chip chip--yellow" style="margin-bottom: 1rem;">
-        ${PORTFOLIO_DATA.meta.location} · ${PORTFOLIO_DATA.meta.availability}
-      </p>
-      <h1 class="heading-display hero-stub__name">${PORTFOLIO_DATA.meta.name.toUpperCase()}</h1>
-      <p class="text-hand hero-stub__tagline" style="margin-top: 1.5rem; max-width: 42ch;">
-        ${PORTFOLIO_DATA.meta.headline.replace(/\n/g, '<br>')}
-      </p>
-      <div style="display:flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
-        <a href="#work"    class="btn btn--primary">View Work</a>
-        <a href="#contact" class="btn btn--ghost">Get in touch</a>
-      </div>
+    <!-- Floating sticker cloud -->
+    <div class="hero-stickers" aria-hidden="true">
+      ${stickersHTML}
     </div>
+
+    <!-- Central content -->
+    <div class="hero-content">
+
+      <!-- White nameplate box -->
+      <div class="hero-nameplate" id="hero-nameplate">
+        <h1 class="hero-nameplate__name">${meta.name.toUpperCase()}</h1>
+      </div>
+
+      <!-- Headline -->
+      <p class="hero-headline">
+        I build <mark>backend &amp; AI</mark> systems<br>that get out of the way.
+      </p>
+
+      <!-- Subtext -->
+      <p class="hero-subtext">
+        Computer Science Engineering student at Ramaiah Institute of Technology,
+        Bangalore (Expected Aug 2029). Focused on multi-agent pipelines,
+        real-time WebSocket architectures, and open-source software.
+      </p>
+
+      <!-- CTA row -->
+      <div class="hero-cta-row">
+        <a href="#work" class="btn btn--dark" id="hero-cta-work">
+          Explore Selected Work ↓
+        </a>
+      </div>
+
+      <!-- Social links -->
+      <div class="hero-links">
+        ${linksHTML}
+      </div>
+
+    </div><!-- /.hero-content -->
   `;
+
+  /* Boot sticker mouse-tilt physics after DOM is ready */
+  requestAnimationFrame(initHeroStickerPhysics);
 }
 
 /**
- * Render about section stub.
- * Full implementation: Commit 2.
+ * Render About section — Commit 3 full implementation.
+ * Left: Lined notepad card (bio + education)
+ * Right: Dark terminal polaroid (DSA progress + currently learning)
+ * Bottom: Colour-coded Skill Matrix
  */
 function renderAbout() {
   const container = $('.about__inner');
   if (!container) return;
 
+  const { about, skills } = PORTFOLIO_DATA;
+  const edu = about.education;
+  const term = about.terminal;
+
+  /* ── Build spiral holes (decorative) ── */
+  const holes = Array.from({ length: 8 }, () =>
+    `<span class="notepad-hole"></span>`
+  ).join('');
+
+  /* ── Build course chips ── */
+  const courseChips = edu.courses.map(c =>
+    `<span class="skill-pill" style="background:rgba(165,216,255,0.22);">${c}</span>`
+  ).join('');
+
+  /* ── Build terminal DSA section ── */
+  const doneArr  = term.dsa.done.map(d => `<span class="t-str">"${d}"</span>`).join(`<span class="t-punc">, </span>`);
+  const nextArr  = term.dsa.next.map(n => `<span class="t-str">"${n}"</span>`).join(`<span class="t-punc">, </span>`);
+  const learnArr = term.learning.map(l => `<span class="t-str">"${l}"</span>`).join(`<span class="t-punc">, </span>`);
+
+  /* ── Build skill matrix columns ── */
+  const langPills    = skills.languages.map(s =>
+    `<span class="skill-pill">${s}</span>`).join('');
+  const techPills    = skills.technologies.map(s =>
+    `<span class="skill-pill">${s}</span>`).join('');
+  const conceptPills = skills.concepts.map(s =>
+    `<span class="skill-pill">${s}</span>`).join('');
+  const aiPills      = skills.aiTools.map(s =>
+    `<span class="skill-pill ${s.color === 'lavender' ? 'skill-pill--lavender' : ''}">${s.label}</span>`
+  ).join('');
+
   container.innerHTML = `
-    <div class="about-stub">
-      <p class="eyebrow chip chip--blue">${PORTFOLIO_DATA.about.sectionLabel}</p>
-      <h2 class="heading-section" style="margin-top: 1rem; margin-bottom: 1.5rem;">ABOUT</h2>
-      ${PORTFOLIO_DATA.about.bio.map(p => `<p style="margin-bottom: 1rem; max-width: 55ch;">${p}</p>`).join('')}
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;">
-        ${PORTFOLIO_DATA.about.skills.map(s => `<span class="chip chip--${s.color}">${s.label}</span>`).join('')}
-      </div>
+    <!-- Section eyebrow -->
+    <div class="about-eyebrow">
+      <span class="about-eyebrow__num">01</span>
+      <span class="about-eyebrow__slash">//</span>
+      <span>ABOUT</span>
     </div>
+
+    <!-- Split layout -->
+    <div class="about-split">
+
+      <!-- ── LEFT: Lined notepad card ── -->
+      <div class="notepad-card">
+        <!-- Spiral holes -->
+        <div class="notepad-holes" aria-hidden="true">${holes}</div>
+
+        <!-- Handwritten header with inline SVG arrow -->
+        <div class="notepad-header">
+          what I'm building right now
+          <!-- Hand-drawn arrow SVG -->
+          <svg class="notepad-arrow" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 12 C8 6, 20 6, 30 12" stroke="#141414" stroke-width="1.8"
+              stroke-linecap="round" fill="none"
+              style="stroke-dasharray:32; stroke-dashoffset:0"/>
+            <path d="M25 7 L30 12 L25 17" stroke="#141414" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+
+        <!-- Bio paragraphs -->
+        <div class="notepad-body">
+          ${about.bio.map(p => `<p>${p}</p>`).join('')}
+        </div>
+
+        <!-- Education card -->
+        <div class="edu-card">
+          <div class="edu-card__school">${edu.school}</div>
+          <div class="edu-card__degree">${edu.degree}</div>
+          <div class="edu-card__meta">
+            <span class="edu-card__meta-item">📅 ${edu.expected}</span>
+            <span class="edu-card__meta-item">🏛 ${edu.semester}</span>
+            <span class="edu-card__meta-item">📍 ${edu.location}</span>
+          </div>
+          <div class="edu-card__coursework">
+            <div class="edu-card__coursework-label">Relevant Coursework</div>
+            <div class="edu-card__courses">${courseChips}</div>
+          </div>
+        </div>
+      </div><!-- /.notepad-card -->
+
+      <!-- ── RIGHT: Dark terminal polaroid ── -->
+      <div class="polaroid-card">
+        <!-- Terminal title bar -->
+        <div class="terminal-bar">
+          <div class="terminal-bar__dots">
+            <span class="terminal-bar__dot terminal-bar__dot--red"></span>
+            <span class="terminal-bar__dot terminal-bar__dot--amber"></span>
+            <span class="terminal-bar__dot terminal-bar__dot--green"></span>
+          </div>
+          <span class="terminal-bar__title">${term.prompt}</span>
+        </div>
+
+        <!-- Terminal body -->
+        <div class="terminal-body" id="about-terminal">
+          <span class="terminal-prompt"><span>ishita@ritb</span>:~$ cat focus.json</span>
+
+<span class="t-punc">{</span>
+  <span class="t-key">"dsa_progress"</span><span class="t-punc">: {</span>
+    <span class="t-key">"done"</span><span class="t-punc">: [</span>${doneArr}<span class="t-punc">],</span>
+    <span class="t-next">"next"</span><span class="t-punc">: [</span>${nextArr}<span class="t-punc">]</span>
+  <span class="t-punc">},</span>
+  <span class="t-key">"currently_learning"</span><span class="t-punc">: [</span>
+    ${learnArr}
+  <span class="t-punc">]</span>
+<span class="t-punc">}</span>
+
+          <span class="terminal-prompt"><span>ishita@ritb</span>:~$ <span class="terminal-cursor"></span></span>
+        </div><!-- /.terminal-body -->
+
+        <!-- Polaroid caption -->
+        <div class="polaroid-caption">currently learning ✦</div>
+      </div><!-- /.polaroid-card -->
+
+    </div><!-- /.about-split -->
+
+    <!-- ══ SKILL MATRIX ══════════════════════════════════════════ -->
+    <div class="skill-matrix">
+      <p class="skill-matrix__eyebrow">Technical Skills &amp; Stack</p>
+      <div class="skill-matrix__grid">
+
+        <!-- Languages -->
+        <div class="skill-col skill-col--lang">
+          <span class="skill-col__label">Languages</span>
+          <div class="skill-col__tags">${langPills}</div>
+        </div>
+
+        <!-- Technologies -->
+        <div class="skill-col skill-col--tech">
+          <span class="skill-col__label">Technologies</span>
+          <div class="skill-col__tags">${techPills}</div>
+        </div>
+
+        <!-- Concepts -->
+        <div class="skill-col skill-col--concept">
+          <span class="skill-col__label">Concepts</span>
+          <div class="skill-col__tags">${conceptPills}</div>
+        </div>
+
+        <!-- AI & Tools -->
+        <div class="skill-col skill-col--ai">
+          <span class="skill-col__label">AI &amp; Tools</span>
+          <div class="skill-col__tags">${aiPills}</div>
+        </div>
+
+      </div><!-- /.skill-matrix__grid -->
+    </div><!-- /.skill-matrix -->
   `;
 }
 
@@ -634,7 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Log success ── */
   console.info(
-    '%c✦ Portfolio loaded — Commit 2: OS browser frame + scroll-spy tabs.',
+    '%c✦ Portfolio loaded — Commit 3: Hero · About · Skill Matrix.',
     'font-family: monospace; font-size: 13px; color: #F6D55C; background: #141414; padding: 6px 12px; border-radius: 4px;'
   );
 
